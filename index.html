@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Safety Alert</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      margin: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 15px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: #fff;
+      box-shadow: 0 0 6px rgba(0,0,0,0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 6px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    th {
+      background-color: #007acc;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    button {
+      margin: 10px 5px;
+      padding: 8px 15px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    .table-container {
+      width: 19%;
+    }
+    #incidentInput {
+      padding: 8px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      display: block;
+      margin: 0 auto 15px auto;
+    }
+    textarea {
+      display: block;
+      margin: 10px auto;
+      width: 80%;
+      height: 80px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .btn-row {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Student Safety Alert System</h2>
+
+<input type="text" id="incidentInput" placeholder="Enter incident name">
+
+<div class="btn-row">
+  <button onclick="selectAll()">Select All Students</button>
+  <button onclick="deselectAll()">Deselect All Students</button>
+</div>
+
+<div class="container">
+  <!-- CSE Department -->
+  <div class="table-container">
+    <table>
+      <tr><th colspan="2">CSE (30 Students)</th></tr>
+      <tr><th>Name</th><th>Safe</th></tr>
+      <tr><td>Aarav</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Diya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rohan</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Saanvi</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Ishaan</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Anika</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Arjun</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Meera</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Karan</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Priya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Nikhil</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Sneha</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Aditya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Tara</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Varun</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Kavya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Raj</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Ananya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Dev</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Pooja</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Riya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Kunal</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Maya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Arnav</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Neha</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rahul</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Sanya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Vikram</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Nisha</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Yash</td><td><input type="checkbox" checked></td></tr>
+    </table>
+  </div>
+
+  <!-- EEE Department -->
+  <div class="table-container">
+    <table>
+      <tr><th colspan="2">EEE (30 Students)</th></tr>
+      <tr><th>Name</th><th>Safe</th></tr>
+      <tr><td>Amit</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Sunita</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Vikas</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Leela</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Prakash</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Geeta</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Suresh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Manju</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Arvind</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Lata</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Ramesh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rashmi</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Deepak</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Pinky</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Vinod</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Jyoti</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Mahesh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Kiran</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Ajay</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Sapna</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Harish</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Preeti</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Alok</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rekha</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Naresh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Usha</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Shyam</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Kusum</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Gopal</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Anita</td><td><input type="checkbox" checked></td></tr>
+    </table>
+  </div>
+
+  <!-- CIVIL Department -->
+  <div class="table-container">
+    <table>
+      <tr><th colspan="2">CIVIL (30 Students)</th></tr>
+      <tr><th>Name</th><th>Safe</th></tr>
+      <tr><td>Ravi</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Sonal</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Kishor</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Bhavna</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Ashok</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Sarita</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Omkar</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Indu</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Balram</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Vani</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rajesh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Shilpa</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Mukesh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Anjali</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Santosh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Kajal</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Brijesh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Sapna</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Dinesh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Neeta</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Sunil</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Preeti</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Vikas</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Divya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Karan</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Neha</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rajiv</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Alka</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Harsh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Priya</td><td><input type="checkbox" checked></td></tr>
+    </table>
+  </div>
+
+  <!-- MECH Department -->
+  <div class="table-container">
+    <table>
+      <tr><th colspan="2">MECH (30 Students)</th></tr>
+      <tr><th>Name</th><th>Safe</th></tr>
+      <tr><td>Arpit</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Ritika</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Siddharth</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Neha</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Harshit</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Simran</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Mayank</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Kritika</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rohit</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Ananya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Aditya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Sakshi</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Raghav</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Tanvi</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Vivek</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Pallavi</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Ritesh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Shreya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Lokesh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Anjali</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rahul</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Kavita</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Saurabh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rashmi</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Manish</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Deepa</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Vikram</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Neetu</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Shivam</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Pooja</td><td><input type="checkbox" checked></td></tr>
+    </table>
+  </div>
+
+  <!-- IT Department -->
+  <div class="table-container">
+    <table>
+      <tr><th colspan="2">IT (30 Students)</th></tr>
+      <tr><th>Name</th><th>Safe</th></tr>
+      <tr><td>Adarsh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Shreya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rohan</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Priya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Karan</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Ananya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Yash</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Tara</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rajat</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Neha</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Vikram</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Maya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Arnav</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Kavya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Riya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Dev</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Anika</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Aditya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Meera</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Arjun</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Rohit</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Diya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Aarav</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Neel</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Sanya</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Vansh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Ruchi</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Harsh</td><td><input type="checkbox" checked></td></tr>
+      <tr><td>Simran</td><td><input type="checkbox" checked></td></tr>
+    </table>
+  </div>
+</div>
+
+<textarea id="safeMessage" placeholder="Enter message for SAFE students"></textarea>
+<textarea id="unsafeMessage" placeholder="Enter message for UNSAFE students"></textarea>
+
+<div class="btn-row">
+  <button onclick="sendAlert()">Send Alert</button>
+</div>
+
+<textarea id="outputBox" placeholder="Output will appear here..." readonly></textarea>
+
+<script>
+  function selectAll() {
+    document.querySelectorAll("input[type=checkbox]").forEach(cb => cb.checked = true);
+  }
+
+  function deselectAll() {
+    document.querySelectorAll("input[type=checkbox]").forEach(cb => cb.checked = false);
+  }
+
+  function sendAlert() {
+    const incident = document.getElementById("incidentInput").value || "No incident specified";
+    const safeMessage = document.getElementById("safeMessage").value || 
+        `Attention Parents: The incident '${incident}' has occurred. All students are safe and doing fine. No need to worry.`;
+    const unsafeMessage = document.getElementById("unsafeMessage").value || 
+        `Attention Parents: The incident '${incident}' has occurred. Some students were affected, but everything is under control. No need to worry.`;
+
+
+    let safeList = [];
+    let unsafeList = [];
+
+    document.querySelectorAll("table").forEach(table => {
+      const dept = table.querySelector("th").innerText;
+      table.querySelectorAll("tr").forEach((row, i) => {
+        if (i < 2) return; // skip headers
+        const name = row.cells[0].innerText;
+        const isSafe = row.cells[1].querySelector("input").checked;
+        if (isSafe) {
+          safeList.push(`${name} (${dept})`);
+        } else {
+          unsafeList.push(`${name} (${dept})`);
+        }
+      });
+    });
+
+    const payload = {
+      incident: incident,
+      safe_students: safeList,
+      unsafe_students: unsafeList,
+      safe_message: safeMessage,
+      unsafe_message: unsafeMessage
+    };
+
+    const webhookURL = "http://localhost:5678/webhook-test/incident-alert";
+
+    fetch(webhookURL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    })
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("outputBox").value = "Webhook triggered successfully!\n" + JSON.stringify(data, null, 2);
+    })
+    .catch(error => {
+      document.getElementById("outputBox").value = "Error sending webhook:\n" + error;
+    });
+  }
+</script>
+
+</body>
+</html>

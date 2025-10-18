@@ -1,0 +1,60 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "incident-alert",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f4bc71f5-f117-44f1-b9a1-a52c43f2c4db",
+      "name": "Webhook",
+      "webhookId": "c1ed49b2-2dd1-44f0-b7ba-14e2a03902a7"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# Get the actual body sent via webhook\ninput_data = items[0]['json'].get('body', {})\n\n# Extract incident, safe_students, and unsafe_students\nincident = input_data.get('incident', 'No incident specified')\nsafe_students = input_data.get('safe_students', [])\nunsafe_students = input_data.get('unsafe_students', [])\n\n# Default messages\ndefault_safe_msg = 'All students are safe ✅. Stay calm and reassured.'\ndefault_unsafe_msg = 'Please report your safety immediately.'\n\n# Use manual messages if provided, otherwise default\nsafe_message = input_data.get('safe_message', '').strip() or default_safe_msg\nunsafe_message = input_data.get('unsafe_message', '').strip() or default_unsafe_msg\n\n# Create the message\nif unsafe_students:\n    message = (\n        f\"🚨 Incident: {incident}\\n\\n\"\n        f\"✅ SAFE STUDENTS ({len(safe_students)}): {', '.join(safe_students)}\\nMessage: {safe_message}\\n\\n\"\n        f\"❌ UNSAFE STUDENTS ({len(unsafe_students)}): {', '.join(unsafe_students)}\\nMessage: {unsafe_message}\"\n    )\nelse:\n    message = f\"🚨 Incident: {incident}\\nAll students are safe ✅\\nMessage: {safe_message}\"\n\n# Return structured output for n8n\nreturn [{\n    \"json\": {\n        \"status\": \"success\",\n        \"incident\": incident,\n        \"safe_students\": safe_students,\n        \"unsafe_students\": unsafe_students,\n        \"message\": message\n    }\n}]\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "76037dad-734b-4209-8867-714d4cbd66ee",
+      "name": "Code in Python (Beta)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in Python (Beta)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e036072d-da59-44be-beda-6c9a152d7ca5",
+  "meta": {
+    "instanceId": "003aa9cba6741fd0b2c062ec47db517a1c21ca42f5085db40bfdb2724614c948"
+  },
+  "id": "MUcglLdEzWsglE7F",
+  "tags": []
+}
